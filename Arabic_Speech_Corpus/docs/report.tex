@@ -1,0 +1,125 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{booktabs,graphicx,amsmath,url}
+\newcommand{\fillin}[1]{\textbf{[#1]}}
+\title{Building a Labelled Arabic Speech Corpus from Online Videos}
+\author{\IEEEauthorblockN{\fillin{Student names and IDs}}
+\IEEEauthorblockA{\fillin{Department, university and course}\\\fillin{Team and submission date}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This project uses a Python application to acquire Arabic video audio, propose
+acoustic labels and cuts, estimate signal-to-noise ratio (SNR), and compare two
+independent automatic speech recognition (ASR) systems. A local interface
+records corrections and exports audio, text and provenance.
+\fillin{Insert corpus duration, dialects, segment count and main measured results.}
+\end{abstract}
+\begin{IEEEkeywords}
+Arabic speech corpus, voice activity detection, SNR, speech recognition, annotation
+\end{IEEEkeywords}
+\section{Introduction}
+\fillin{Describe the corpus objective, intended use and differences across the three recordings.}
+\section{Sources and acquisition}
+yt-dlp acquires source media and source metadata. FFmpeg extracts the first
+audio track as a mono 16-kHz PCM16 WAV. Clip intervals use integer samples,
+with an inclusive start and exclusive end.
+\begin{table}[ht]
+\centering
+\caption{Source durations and permissions}
+\begin{tabular}{llll}
+\toprule
+Video & Dialect & Minutes & License or permission\\
+\midrule
+A & -- & -- & --\\
+B & -- & -- & --\\
+C & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+\fillin{Give each URL, creator, upload date, source duration, genre and redistribution basis.}
+\section{Region classification}
+PANNs Cnn14 \cite{panns} supplies speech and music scores over overlapping
+windows. Silero activity and a dBFS gate provide evidence for speech and
+silence. Concurrent speech and music scores indicate mixed audio. The
+decision margin determines which labels to prioritize in review.
+\fillin{List actual parameters, calibration evidence, observed class confusions and their causes.}
+\section{Pause planning}
+Silero processes a continuous sequence of 512-sample frames. VAD and energy
+thresholds propose quiet intervals. An interval planner selects 5--15 s
+clips while favoring coverage, a target duration and the desired edge
+padding. The interface exposes acoustic candidates and uncovered intervals.
+\fillin{Report thresholds, padding distribution, gaps, word splits and listening corrections.}
+\section{Dual SNR estimation}
+The energy method subtracts a pause-power estimate from total speech-frame
+power. WADA-SNR \cite{wada} uses a gamma amplitude model with additive
+Gaussian noise. Both estimates and applicability flags appear in the export.
+\fillin{Justify the chosen threshold, describe method disagreement and count invalid estimates.}
+\section{Transcription and quality control}
+Whisper large-v3 \cite{whisper} and MMS 1B with the Arabic CTC adapter
+\cite{mms} transcribe clean and noisy voice clips. The pipeline normalizes Arabic
+text before applying its CER and word-edit rules. Annotators resolve small
+disagreements and inspect difficult clips.
+\fillin{Give model revisions, software versions, parameters, agreement counts and examples of shared errors.}
+\section{Annotation and corpus format}
+The interface displays the waveform, spectrogram, cut context, SNR, and both
+transcriptions. Structural edits invalidate cached results for altered
+intervals. Dataset snapshots hold a master index, CSV per source, WAV/TXT
+pairs, metadata, evaluation results and an audit history.
+\fillin{Show a real WAV/TXT filename pair with timestamps and describe its decision history.}
+\section{Manual evaluation}
+\fillin{Describe how the held-out 10-minute windows were selected and annotated.
+Define each error type and its denominator. Specify how elapsed time was measured.}
+\begin{table}[ht]
+\centering
+\caption{Errors divided by decisions checked}
+\begin{tabular}{llll}
+\toprule
+Video & Region label & Word split & Accepted transcript\\
+\midrule
+A & --/-- & --/-- & --/--\\
+B & --/-- & --/-- & --/--\\
+C & --/-- & --/-- & --/--\\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Results}
+\begin{table*}[ht]
+\centering
+\caption{Per-video corpus results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Video & Dur. (min) & Speech (min) & Music (min) & Mixed (min) & Silence (min) &
+Clips & SNR (dB) & Auto (\%) & Manual (\%) & Difficult (\%)\\
+\midrule
+A & -- & -- & -- & -- & -- & -- & -- & -- & -- & --\\
+B & -- & -- & -- & -- & -- & -- & -- & -- & -- & --\\
+C & -- & -- & -- & -- & -- & -- & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\fillin{Use video\_summary.csv, specify the mean SNR method and add each
+video's histograms.png. Include corrections and review minutes per hour.
+Discuss differences using the export and manual error counts.}
+\section{Error analysis}
+\fillin{For five observed errors, give the video, timestamp, automatic
+decision, human finding and cause.}
+\begin{enumerate}
+\item \fillin{Error example 1}
+\item \fillin{Error example 2}
+\item \fillin{Error example 3}
+\item \fillin{Error example 4}
+\item \fillin{Error example 5}
+\end{enumerate}
+\section{Conclusions and limitations}
+\fillin{Discuss retained coverage, remaining errors, exclusions and dialect effects.}
+\paragraph{Tool disclosure}
+\fillin{Describe which sections used open-source tools and AI assistance
+and which portions the team validated.}
+\begin{thebibliography}{00}
+\bibitem{panns} Q. Kong et al., PANNs: Large-scale pretrained audio neural networks for audio pattern recognition, IEEE/ACM TASLP, 2020.
+\bibitem{wada} C. Kim and R. M. Stern, Robust signal-to-noise ratio estimation based on waveform amplitude distribution analysis, Interspeech, 2008.
+\bibitem{whisper} A. Radford et al., Robust speech recognition via large-scale weak supervision, ICML, 2023.
+\bibitem{mms} V. Pratap et al., Scaling speech technology to 1,000+ languages, JMLR, 2024.
+\end{thebibliography}
+\end{document}
